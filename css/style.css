@@ -1,0 +1,277 @@
+
+/* =================================
+   1. CSS 변수
+================================= */
+
+:root {
+    /* 색상 */
+    --color-primary: #FFC0CB;
+    --color-background: #FFF5F7;
+    --color-text: #49363B;
+    --color-card: #FCE8ED;
+
+    /* 글꼴 */
+    --font-main: Arial, sans-serif;
+
+    /* 간격 */
+    --spacing-small: 12px;
+    --spacing-medium: 24px;
+    --spacing-large: 48px;
+
+    /* 그림자 */
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    /* 히어로 섹션 변주 */
+    .hero {
+    background-color: var(--color-primary);
+    color: #FFF5F7;
+    text-align: center;
+    padding: 80px 24px;
+    font-family: "Grandiflora One", serif;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: #FFF5F7;
+    color: #49363B;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* Hero 문구 */
+.hero-intro {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* 작은 문구 */
+.hero-intro h2 {
+    font-family: "Grandiflora One", serif;
+    font-size: 40px;
+    color: #FFF5F7;
+}
+
+/* 큰 문구 */
+.hero-main-title {
+    font-family: "Grandiflora One", serif;
+    font-size: 70px;
+    font-weight: bold;
+    color: #fff1d1;
+}
+
+/* (예비) 문구 */
+.hero-sub-title {
+    font-family: "Grandiflora One", serif;
+    font-size: 25px;
+    color: #FFF5F7;
+}
+}
+
+/* =================================
+   2. 다크 모드 변수
+================================= */
+
+[data-theme="dark"] {
+    --color-background: #181818;
+    --color-text: #ffffff;
+    --color-card: #292929;
+
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* =================================
+   3. 기본 설정
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-background);
+    color: var(--color-text);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* =================================
+   4. 네비게이션
+================================= */
+
+header {
+    width: 100%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: var(--spacing-medium);
+
+    background-color: var(--color-background);
+}
+
+.logo {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-menu {
+    display: none;
+    list-style: none;
+}
+
+.menu-toggle {
+    display: block;
+}
+
+/* =================================
+   5. 공통 섹션
+================================= */
+
+section {
+    padding: var(--spacing-large) var(--spacing-medium);
+    min-height: 300px;
+}
+
+h1, h2 {
+    margin-bottom: var(--spacing-medium);
+}
+
+/* =================================
+   6. 프로젝트 카드
+================================= */
+
+#project-container {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+    );
+
+    gap: var(--spacing-medium);
+}
+
+.project-card {
+    background-color: var(--color-card);
+    padding: var(--spacing-medium);
+    border-radius: 12px;
+
+    box-shadow: var(--shadow-card);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* =================================
+   7. 버튼
+================================= */
+
+button {
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+/* =================================
+   8. 문의 폼
+================================= */
+
+#contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+
+    max-width: 500px;
+}
+
+#contact-form input,
+#contact-form textarea {
+    width: 100%;
+    padding: 12px;
+}
+
+.error-message {
+    color: #e53935;
+}
+
+/* =================================
+   9. Footer
+================================= */
+
+footer {
+    padding: var(--spacing-large);
+    text-align: center;
+}
+
+/* =================================
+   10. 스크롤 탑 버튼
+================================= */
+
+#scroll-top {
+    display: none;
+}
+
+/* =================================
+   11. 태블릿 (768px 이상)
+================================= */
+
+@media (min-width: 768px) {
+
+    section {
+        padding: 64px 48px;
+    }
+
+    .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-medium);
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+}
+
+/* =================================
+   12. 데스크톱 (1024px 이상)
+================================= */
+
+@media (min-width: 1024px) {
+
+    section {
+        padding: 80px 100px;
+    }
+
+    nav {
+        padding: 24px 100px;
+    }
+}

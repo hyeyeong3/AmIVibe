@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="나를 소개하는 개인 포트폴리오 웹사이트">
+
+    <!-- 검색엔진 노출 방지 요청 -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>My Portfolio</title>
+
+   <!-- Google Fonts: Grandiflora One -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Grandiflora+One&display=swap"
+    rel="stylesheet">
+
+    <!-- CSS 연결 -->
+     
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- JavaScript 연결 -->
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- 웹사이트 상단 -->
+    <header>
+        <nav aria-label="메인 내비게이션">
+
+            <a href="#hero" class="logo">My Portfolio</a>
+
+            <!-- 모바일 메뉴 버튼 -->
+            <button
+                type="button"
+                class="menu-toggle"
+                aria-label="메뉴 열기"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <!-- 메뉴 목록 -->
+            <ul class="nav-menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <!-- 다크모드 버튼 -->
+            <button
+                type="button"
+                class="theme-toggle"
+                aria-label="다크 모드 전환">
+                🌙
+            </button>
+
+        </nav>
+    </header>
+
+
+    <!-- 웹사이트 주요 콘텐츠 -->
+    <main>
+
+        <!-- 1. 첫인사 영역 -->
+        <section id="hero" class="hero">
+
+    <div class="hero-intro">
+        <h2>제가</h2>
+        <p class="hero-main-title">바이브코딩</p>
+    </div>
+
+    <div class="hero-intro">
+        <p class="hero-main-title">개발자</p>
+        <span class="hero-sub-title">(예비)</span>
+        <h2>라구요??</h2>
+    </div>
+
+    <a href="#about" class="hero-button">
+        자세히 보기
+    </a>
+
+</section>
+
+
+        <!-- 2. 자기소개 영역 -->
+        <section id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About Me</h2>
+
+            <img
+                src="images/profile.jpg"
+                alt="나를 소개하는 프로필 사진">
+
+            <p>
+                안녕하세요.
+                저에 대해 소개하는 공간입니다.
+            </p>
+        </section>
+
+
+        <!-- 3. 기술 스택 영역 -->
+        <section id="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title">My Skills</h2>
+
+            <ul class="skills-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+            </ul>
+        </section>
+
+
+        <!-- 4. 프로젝트 영역 -->
+        <section id="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">My Projects</h2>
+
+            <!-- JavaScript가 GitHub 프로젝트 카드를 추가할 공간 -->
+            <div id="project-container">
+                <p role="status">
+                    프로젝트를 불러오는 중...
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 5. 문의 영역 -->
+        <section id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact Me</h2>
+
+            <form id="contact-form">
+
+                <div>
+                    <label for="name">이름</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required>
+
+                    <span
+                        class="error-message"
+                        id="name-error">
+                    </span>
+                </div>
+
+                <div>
+                    <label for="email">이메일</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required>
+
+                    <span
+                        class="error-message"
+                        id="email-error">
+                    </span>
+                </div>
+
+                <div>
+                    <label for="message">메시지</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        required>
+                    </textarea>
+
+                    <span
+                        class="error-message"
+                        id="message-error">
+                    </span>
+                </div>
+
+                <button type="submit">보내기</button>
+
+                <p id="form-result" aria-live="polite"></p>
+
+            </form>
+        </section>
+
+    </main>
+
+
+    <!-- 웹사이트 하단 -->
+    <footer>
+        <p>
+            &copy; 2026 My Portfolio. All rights reserved.
+        </p>
+
+        <a
+            href="https://github.com/hyeyeong3"
+            target="_blank"
+            rel="noopener noreferrer">
+            GitHub
+        </a>
+    </footer>
+
+
+    <!-- 맨 위로 이동하는 버튼 -->
+    <button
+        type="button"
+        id="scroll-top"
+        aria-label="맨 위로 이동">
+        ↑
+    </button>
+
+</body>
+</html>
