@@ -70,6 +70,18 @@
     color: #FFF5F7;
 }
 
+/* 히어로 버튼 */
+.hero-button {
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: #FFE1E8;
+    transform: translateY(-2px);
+}
+
 /* =================================
    2. 다크 모드 변수
 ================================= */
@@ -355,14 +367,30 @@ footer {
     }
 }
 
-/* 히어로 버튼 */
-.hero-button {
+/* =================================
+   14. 스크롤 애니메이션
+================================= */
+
+/* 화면에 나타나기 전 상태 */
+.js-enabled .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+
     transition:
-        background-color 0.3s ease,
-        transform 0.3s ease;
+        opacity 0.6s ease,
+        transform 0.6s ease;
 }
 
-.hero-button:hover {
-    background-color: #FFE1E8;
-    transform: translateY(-2px);
+/* 화면에 나타난 상태 */
+.js-enabled .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 움직임 최소화 설정을 사용하는 경우 */
+@media (prefers-reduced-motion: reduce) {
+    .js-enabled .reveal {
+        transition: none;
+        transform: none;
+    }
 }

@@ -4,15 +4,34 @@ console.log("Portfolio JavaScript 연결 성공!");
 // 다크모드 전환 기능
 const themeToggle = document.querySelector(".theme-toggle");
 
+// 저장된 테마 불러오기
+const savedTheme = localStorage.getItem("theme");
+
+// 저장된 테마가 dark라면 다크 모드 적용
+if (savedTheme === "dark") {
+    document.body.setAttribute("data-theme", "dark");
+    themeToggle.textContent = "☀️";
+} else {
+    document.body.removeAttribute("data-theme");
+    themeToggle.textContent = "🌙";
+}
+
+// 버튼 클릭 시 테마 전환
 themeToggle.addEventListener("click", () => {
     const currentTheme = document.body.getAttribute("data-theme");
 
     if (currentTheme === "dark") {
         document.body.removeAttribute("data-theme");
         themeToggle.textContent = "🌙";
+
+        // 라이트 모드 저장
+        localStorage.setItem("theme", "light");
     } else {
         document.body.setAttribute("data-theme", "dark");
         themeToggle.textContent = "☀️";
+
+        // 다크 모드 저장
+        localStorage.setItem("theme", "dark");
     }
 });
 
@@ -71,3 +90,43 @@ scrollTopButton.addEventListener("click", () => {
         behavior: "smooth"
     });
 });
+
+// 스크롤 애니메이션 기능
+if ("IntersectionObserver" in window) {
+
+    // JavaScript가 정상적으로 작동할 때만 애니메이션 준비
+    document.body.classList.add("js-enabled");
+
+    // Intersection Observer 생성
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach((entry) => {
+
+                // 요소가 화면에 들어왔는지 확인
+                if (entry.isIntersecting) {
+
+                    // 화면에 나타나는 클래스 추가
+                    entry.target.classList.add("is-visible");
+
+                    // 한 번 나타난 요소는 더 이상 관찰하지 않음
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.2
+        }
+    );
+
+    // reveal 클래스가 있는 요소들을 관찰 대상으로 등록
+    const revealElements = document.querySelectorAll(".reveal");
+
+    revealElements.forEach((element) => {
+        revealObserver.observe(element);
+    });
+
+}
