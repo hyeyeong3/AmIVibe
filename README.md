@@ -9,7 +9,7 @@ threshold	0.2
 
 ### 이벤트 처리 방식 및 중복 등록 방지
 
-![addEventListener를 사용한 테마 전환 이벤트 등록 코드](docs/images/addEventListenerReason.webp)
+![addEventListener를 사용한 테마 전환 이벤트 등록 코드](docs/images/addEventListenerReason.png)
 
 **1. 이벤트 등록 방식**
 
