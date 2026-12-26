@@ -35,3 +35,39 @@ menuToggle.addEventListener("click", () => {
         menuToggle.setAttribute("aria-label", "메뉴 열기");
     }
 });
+
+// 메뉴 항목 클릭 시 메뉴 자동 닫기
+const navLinks = document.querySelectorAll(".nav-menu a");
+
+navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "메뉴 열기");
+    });
+});
+
+// 스크롤에 따른 UI 변경 기능
+const nav = document.querySelector("nav");
+const scrollTopButton = document.querySelector(".scroll-top");
+
+// 스크롤 이벤트
+window.addEventListener("scroll", () => {
+    const scrollPosition = window.scrollY;
+
+    // 60px 이상 스크롤하면 네비게이션에 클래스 추가
+    nav.classList.toggle("scrolled", scrollPosition > 60);
+
+    // 300px 이상 스크롤하면 맨 위로 이동 버튼 표시
+    scrollTopButton.classList.toggle("visible", scrollPosition > 300);
+});
+
+// 맨 위로 이동 버튼 클릭 이벤트
+scrollTopButton.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});

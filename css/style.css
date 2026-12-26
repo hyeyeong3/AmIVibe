@@ -112,6 +112,9 @@ body {
 
 header {
     width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 nav {
@@ -120,6 +123,19 @@ nav {
     align-items: center;
     padding: var(--spacing-medium);
     background-color: var(--color-background);
+
+/* 스크롤 시 네비게이션 고정 */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+/* 스크롤에 따른 네비게이션 배경색 변경 */
+
+    transition: background-color 0.3s ease;
+}
+
+nav.scrolled {
+    background-color: var(--color-card);
 }
 
 .logo {
@@ -241,8 +257,26 @@ footer {
    10. 스크롤 탑 버튼
 ================================= */
 
-#scroll-top {
+/* 맨 위로 이동 버튼 */
+.scroll-top {
     display: none;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-text);
+    color: var(--color-background);
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* 버튼이 표시되는 상태 */
+.scroll-top.visible {
+    display: block;
 }
 
 /* =================================
